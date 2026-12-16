@@ -177,6 +177,19 @@ def generate_pdf_report() -> Path:
         font_size=9.0,
     )
 
+    pdf.set_font("Helvetica", "B", 10.5)
+    pdf.cell(0, 7, "Team Role Distribution Across Project Modules", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    role_rows = [
+        ["Mina Boulos Massoud", "Problem Definition, Dataset Sourcing & Raw Data Audit"],
+        ["Ziad Taha Hosny", "Data Cleaning, Date Feature Extraction & Anti-Leakage Guard"],
+        ["Salman Raafat Salman", "Preprocessing Pipelines, Feature Engineering & IQR Capping"],
+        ["Abdelrahman Ahmed Mohamed", "Exploratory Data Analysis (12 Q&As, 6 Insights, 8 Plots)"],
+        ["Mazen Ayman Magdy", "Regression & Classification Models (Linear/Logistic, Trees)"],
+        ["Omar Ahmed Kassem", "AdaBoost Ensembles, Hyperparameter Tuning & E01-E07 Experiments"],
+        ["Mennatullah Hassan Mohamed", "Clustering (K-Means++, Hierarchical), E08-E09 & Segment Profiles"],
+        ["Nourhan Mohamed Abdelrahman", "Streamlit App, Bonus Challenges (SHAP, Robustness, Threshold) & PDF"],
+    ]
+    add_styled_table(pdf, ["Student Name", "Assigned Project Role & Deliverables"], role_rows, [68, 122], font_size=7.8)
     add_paragraph(pdf, "Technologies Used: Python 3.13, pandas, NumPy, scikit-learn, SciPy, Plotly, Matplotlib/Seaborn, SHAP, Streamlit, joblib, fpdf2.")
 
     # SECTION 1 & 2
