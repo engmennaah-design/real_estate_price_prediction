@@ -1,0 +1,31 @@
+{
+  "DecisionTreeRegressor_best_params": {
+    "ccp_alpha": 1000000.0,
+    "max_depth": 16,
+    "min_samples_leaf": 15
+  },
+  "DecisionTreeClassifier_best_params": {
+    "ccp_alpha": 0.0,
+    "max_depth": 14,
+    "min_samples_leaf": 30
+  },
+  "LogisticRegression_best_params": {
+    "C": 1.0,
+    "class_weight": "balanced"
+  },
+  "AdaBoostRegressor_best": {
+    "n_estimators": 40.0,
+    "learning_rate": 0.2,
+    "CV_RMSE": 390757.39,
+    "CV_ROC_AUC": 0.9382
+  },
+  "AdaBoostClassifier_best": {
+    "n_estimators": 60.0,
+    "learning_rate": 0.5,
+    "CV_RMSE": 435915.74,
+    "CV_ROC_AUC": 0.9443
+  },
+  "KMeans_selected_k": 3,
+  "KMeans_full_train_time_s": 0.227,
+  "KMeans_model_size_KB": 11.48
+}

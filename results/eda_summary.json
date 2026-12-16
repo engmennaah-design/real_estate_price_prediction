@@ -1,0 +1,84 @@
+{
+  "audit_invalid_summary": {
+    "exact_duplicates": 1,
+    "missing_price_rows": 7610,
+    "year_built_lt_1835_or_gt_2018": 6,
+    "building_area_zero": 76,
+    "building_area_gt_3000": 7,
+    "landsize_zero_houses": 222,
+    "landsize_gt_50000": 6,
+    "bedroom2_gt_15": 3,
+    "bathroom_zero": 46
+  },
+  "questions_answers": [
+    {
+      "id": "Q1",
+      "question": "Why are 7,610 (21.8%) Price values missing in the raw dataset?",
+      "answer": "Missingness is structurally driven by the sale outcome (`Method`): 100% of records with undisclosed/withdrawn codes (`PN`, `SN`, `SS`, `W`) and 32.9% of Passed-In (`PI`) auctions lack a disclosed price, confirming that `Method` is post-outcome information that must not be used as a pre-listing predictor."
+    },
+    {
+      "id": "Q2",
+      "question": "What invalid or corrupted records exist before preprocessing?",
+      "answer": "Audit uncovered 1 exact duplicate, 6 impossible YearBuilt entries (e.g. 1196, 1820, 2019, 2106), 76 zero-valued BuildingArea rows, 6 extreme Landsize > 50,000 m\u00b2 entries, and 3 Bedroom2 anomalies > 15."
+    },
+    {
+      "id": "Q3",
+      "question": "How is the target Price distributed, and why does that matter for modeling?",
+      "answer": "Price is strongly right-skewed (skewness=2.59, median=$870,000, mean=$1,050,173, max=$11,200,000). Using log1p(Price) stabilizes variance for OLS regression and reduces disproportionate sensitivity to ultra-luxury mansions."
+    },
+    {
+      "id": "Q4",
+      "question": "How do property prices differ across Houses (h), Townhouses (t), and Units (u)?",
+      "answer": "Houses command a median of $1,015,000, Townhouses $850,000, and Units/Apartments $580,000. Houses carry an 85%+ median premium over Units."
+    },
+    {
+      "id": "Q5",
+      "question": "Which Melbourne regions have the highest and lowest median property prices?",
+      "answer": "Southern Metropolitan leads with a median price of $1,250,000, while Western Victoria has the lowest median at $412,125."
+    },
+    {
+      "id": "Q6",
+      "question": "How strongly does distance from Melbourne CBD affect property value?",
+      "answer": "Properties within 10 km of the CBD have a median price of $975,000 compared to $663,000 beyond 20 km (Pearson r=-0.211)."
+    },
+    {
+      "id": "Q7",
+      "question": "Which numerical features correlate most strongly with sale Price?",
+      "answer": "Rooms (r=0.465), BuildingArea (r=0.447), and Bathroom count show the strongest positive linear correlations with Price, whereas Distance from CBD shows a negative correlation."
+    },
+    {
+      "id": "Q8",
+      "question": "How did prices and market volume evolve across 2016\u20132018?",
+      "answer": "House median prices climbed through 2016\u20132017 before softening slightly in early 2018, with strong spring/autumn listing peaks (Q4 and Q2/Q3) visible in the quarterly area chart."
+    },
+    {
+      "id": "Q9",
+      "question": "How does the binary classification target (IsPremium >= $1.25M) behave?",
+      "answer": "Exactly 27.33% of labeled sales are Premium (>= $1.25M AUD), creating a ~1:2.66 class imbalance that motivates evaluating balanced class weights and decision threshold tuning."
+    },
+    {
+      "id": "Q10",
+      "question": "Do heritage/older houses sell for more or less than modern builds?",
+      "answer": "Older/heritage homes (age >= 67 yrs) command a median price of $1,321,188 vs. $750,000 for newer builds (age <= 18 yrs), largely because older homes sit in prized inner-ring suburbs."
+    },
+    {
+      "id": "Q11",
+      "question": "Which suburbs combine high sales liquidity with high vs. affordable prices?",
+      "answer": "The suburb bubble plot reveals high-volume affordable hubs in northern/western corridors (e.g., Reservoir, Craigieburn, Werribee) versus affluent inner/bayside suburbs (e.g., Brighton, Kew, Toorak, Hawthorn)."
+    },
+    {
+      "id": "Q12",
+      "question": "What changed before vs. after preprocessing on outliers and missing values?",
+      "answer": "Sanitizing impossible values eliminated 1196/2106 year errors and 0 m\u00b2 building areas without discarding valid luxury properties; 3x IQR capping tamed Landsize max from 433,014 m\u00b2 down to realistic bounds while missingness indicators preserved the signal of whether BuildingArea/YearBuilt were disclosed."
+    }
+  ],
+  "insights": [
+    "Location-Type Interaction Dominates Value: Inner-city houses (<10 km from CBD) command nearly double the median price of outer-ring homes, while apartments trade at steep discounts regardless of suburb.",
+    "Missingness Is Informative, Not Noise: Missing BuildingArea (~61%) and YearBuilt (~56%) correlate with dwelling type and sale profile; adding binary missingness indicators improves tree and linear model performance.",
+    "Preventing Post-Outcome Leakage Is Critical: `Method` encodes whether a property passed in or sold prior, and drives 100% of missing prices for undisclosed codes\u2014excluding it ensures genuine pre-listing appraisal validity.",
+    "Winsorization Outperforms Blind Row Deletion: Removing high-price/large-land outliers would erase legitimate luxury estates; training-fit IQR capping preserves all valid rows while stabilizing linear regression and K-Means centroids.",
+    "Log-Target Stabilization Matters for Real Estate: Because housing prices span $85k to $11.2M with strong positive skew, fitting linear regression on log1p(Price) dramatically reduces heteroscedastic residual explosions.",
+    "Class Imbalance Requires Threshold Awareness: At the $1.25M Premium cutoff (27.3% positive), default 0.50 probability thresholds under-predict premium homes unless calibrated via ROC/PR threshold tuning."
+  ],
+  "n_suburbs_in_bubble": 212
+}

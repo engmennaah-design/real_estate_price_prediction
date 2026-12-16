@@ -1,0 +1,23 @@
+{
+  "raw_rows": 34857,
+  "raw_cols": 21,
+  "duplicates_removed": 1,
+  "rows_dropped_missing_price": 7609,
+  "labeled_rows": 27247,
+  "anomalies_to_nan": {
+    "YearBuilt_invalid": 4,
+    "BuildingArea_invalid": 64,
+    "Landsize_invalid": 173,
+    "Bedroom2_gt_15": 2
+  },
+  "premium_positive_rate": 0.2733,
+  "dropped_columns": [
+    "Method",
+    "Address",
+    "Date"
+  ],
+  "clean_shape": [
+    27247,
+    22
+  ]
+}

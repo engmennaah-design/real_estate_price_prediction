@@ -1,0 +1,16 @@
+Suburb,Rooms,Type,SellerG,Distance,Postcode,Bedroom2,Bathroom,Car,Landsize,BuildingArea,YearBuilt,CouncilArea,Lattitude,Longtitude,Regionname,Propertycount,SaleYear,SaleMonth,SaleQuarter
+Diamond Creek,3,h,Barry,21.8,3089.0,3.0,2.0,2.0,,144.0,1985.0,Nillumbik Shire Council,-37.6773,145.156,Northern Victoria,4258.0,2017,11,4
+Ascot Vale,3,h,Brad,4.3,3032.0,3.0,1.0,2.0,438.0,,1960.0,Moonee Valley City Council,-37.77451,144.9025,Western Metropolitan,6567.0,2018,2,1
+Richmond,3,u,Biggin,2.6,3121.0,3.0,2.0,2.0,0.0,,,Yarra City Council,-37.8128,145.0139,Northern Metropolitan,14949.0,2017,3,1
+Albion,3,t,Douglas,10.5,3020.0,,,,,,,Brimbank City Council,,,Western Metropolitan,2185.0,2017,10,4
+Ivanhoe East,3,h,Nelson,7.8,3079.0,3.0,2.0,1.0,,,,Banyule City Council,-37.77414,145.0566,Eastern Metropolitan,1554.0,2017,10,4
+Surrey Hills,4,h,Marshall,10.2,3127.0,4.0,3.0,2.0,416.0,256.0,2014.0,Boroondara City Council,-37.82671,145.11068,Southern Metropolitan,5457.0,2017,9,3
+Ascot Vale,4,h,Nelson,4.3,3032.0,4.0,1.0,1.0,630.0,,,Moonee Valley City Council,-37.77253,144.90442,Western Metropolitan,6567.0,2018,3,1
+Altona North,3,u,hockingstuart,9.4,3025.0,,,,,,,Hobsons Bay City Council,,,Western Metropolitan,5132.0,2017,8,3
+Essendon,3,h,Frank,8.0,3040.0,3.0,1.0,1.0,503.0,,,Moonee Valley City Council,-37.7456,144.9059,Western Metropolitan,9264.0,2017,3,1
+Deer Park,3,h,hockingstuart,14.8,3023.0,3.0,1.0,2.0,693.0,,,Brimbank City Council,-37.77538,144.76933,Western Metropolitan,6388.0,2017,8,3
+Kensington,2,h,Edward,3.4,3031.0,2.0,1.0,,,,,Melbourne City Council,-37.79581,144.9331,Northern Metropolitan,5263.0,2017,9,3
+Flemington,4,h,Nelson,3.4,3031.0,4.0,2.0,1.0,302.0,,1928.0,Melbourne City Council,-37.7845,144.93582,Northern Metropolitan,3593.0,2017,6,2
+Brunswick East,2,h,Nelson,4.5,3057.0,1.0,1.0,1.0,213.0,,,Moreland City Council,-37.7689,144.9788,Northern Metropolitan,5533.0,2016,6,2
+Caulfield South,2,u,Woodards,8.7,3162.0,2.0,1.0,1.0,0.0,,1970.0,Glen Eira City Council,-37.89063,145.02609,Southern Metropolitan,5051.0,2017,7,3
+Ashwood,3,u,Jellis,12.2,3147.0,3.0,2.0,2.0,235.0,130.0,2006.0,Monash City Council,-37.8625,145.1083,Southern Metropolitan,2894.0,2017,5,2

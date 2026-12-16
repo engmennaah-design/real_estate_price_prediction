@@ -1,0 +1,16 @@
+Feature,Mean_Abs_SHAP_LogOdds
+Distance,1.2587
+IsUnitOrTownhouse,0.9573
+Regionname_Western Metropolitan,0.7614
+Bathroom,0.6696
+Rooms,0.6038
+Regionname_Northern Metropolitan,0.4247
+RoomsPerBath,0.4205
+Type_u,0.4121
+Missing:Bathroom,0.3662
+GeoDistCBD,0.3091
+CouncilArea_Bayside City Council,0.3017
+BuildingArea,0.2872
+Missing:Car,0.283
+Landsize,0.262
+CouncilArea_Boroondara City Council,0.2474

@@ -1,0 +1,11 @@
+Feature,Feature_Value,SHAP_Contribution_AUD
+Type_u,1.0,-265622.79
+Rooms,2.0,-265615.21
+Regionname_Southern Metropolitan,1.0,216071.67
+Distance,13.8,-58704.7
+Suburb_Hampton,1.0,53105.62
+Postcode,3188.0,37503.14
+Landsize,520.0,-25574.78
+IsUnitOrTownhouse,1.0,-19569.59
+Longtitude,145.004,17138.29
+Regionname_Eastern Metropolitan,0.0,-15282.83

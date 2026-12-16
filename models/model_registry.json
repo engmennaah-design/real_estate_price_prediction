@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-12-16T13:55:43.182264+00:00",
+  "selection_protocol": "5-Fold Stratified Cross-Validation on development split (80%); held-out test set untouched during selection.",
+  "selected_models": {
+    "regression": {
+      "winner": "Linear Regression (Log-Target OLS)",
+      "criterion": "Lowest CV_RMSE",
+      "CV_RMSE": 342153.59176964406,
+      "CV_MAE": 194384.39718770044,
+      "CV_R2": 0.7203135004249527,
+      "Test_RMSE": 332036.1562502258,
+      "Test_R2": 0.7111789541063624
+    },
+    "classification": {
+      "winner": "Logistic Regression (Tuned)",
+      "criterion": "Highest CV_ROC_AUC",
+      "CV_ROC_AUC": 0.9562700288627484,
+      "CV_F1": 0.805598973772051,
+      "Test_ROC_AUC": 0.9565902709239125,
+      "Test_F1": 0.8019382192610539
+    },
+    "clustering": {
+      "best_benchmark_on_sample": "Hierarchical (average, k=3)",
+      "deployable_out_of_sample_model": "K-Means++ (k=3)",
+      "criterion": "Highest Silhouette + Out-of-Sample Centroid Assignment Support",
+      "Silhouette": 0.39363858548051534
+    }
+  },
+  "model_paths": {
+    "regression": {
+      "Linear Regression (Raw-Target OLS)": "models\\reg_linear_regression_raw_target_ols.joblib",
+      "Linear Regression (Log-Target OLS)": "models\\reg_linear_regression_log_target_ols.joblib",
+      "Decision Tree Regressor (Tuned)": "models\\reg_decision_tree_regressor_tuned.joblib",
+      "AdaBoost Regressor (Tuned)": "models\\reg_adaboost_regressor_tuned.joblib"
+    },
+    "classification": {
+      "Logistic Regression (Tuned)": "models\\cls_logistic_regression_tuned.joblib",
+      "Decision Tree Classifier (Tuned)": "models\\cls_decision_tree_classifier_tuned.joblib",
+      "AdaBoost Classifier (Tuned)": "models\\cls_adaboost_classifier_tuned.joblib"
+    },
+    "clustering": {
+      "K-Means++": "models\\cluster_kmeans_plus.joblib",
+      "PCA2D": "models\\cluster_pca2d.joblib"
+    }
+  }
+}

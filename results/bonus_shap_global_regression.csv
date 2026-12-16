@@ -1,0 +1,16 @@
+Feature,Mean_Abs_SHAP_AUD
+Regionname_Southern Metropolitan,226257.09
+Rooms,183492.76
+Distance,178066.09
+Type_u,97724.2
+Landsize,58319.64
+Regionname_Eastern Metropolitan,44523.94
+BuildingArea,27453.55
+Postcode,25440.84
+IsUnitOrTownhouse,19117.87
+Lattitude,16938.1
+GeoDistCBD,16440.08
+Longtitude,15144.18
+Type_h,13340.84
+Propertycount,12595.55
+RoomsPerBath,7635.08
