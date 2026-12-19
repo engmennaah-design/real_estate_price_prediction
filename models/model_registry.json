@@ -1,29 +1,29 @@
 {
-  "generated_at_utc": "2026-12-16T13:55:43.182264+00:00",
+  "generated_at_utc": "2026-12-19T19:40:43.441918+00:00",
   "selection_protocol": "5-Fold Stratified Cross-Validation on development split (80%); held-out test set untouched during selection.",
   "selected_models": {
     "regression": {
       "winner": "Linear Regression (Log-Target OLS)",
       "criterion": "Lowest CV_RMSE",
-      "CV_RMSE": 342153.59176964406,
-      "CV_MAE": 194384.39718770044,
-      "CV_R2": 0.7203135004249527,
-      "Test_RMSE": 332036.1562502258,
-      "Test_R2": 0.7111789541063624
+      "CV_RMSE": 340064.08203428506,
+      "CV_MAE": 193018.4349891098,
+      "CV_R2": 0.7237644438138314,
+      "Test_RMSE": 327605.0056150326,
+      "Test_R2": 0.7188363718954127
     },
     "classification": {
       "winner": "Logistic Regression (Tuned)",
       "criterion": "Highest CV_ROC_AUC",
-      "CV_ROC_AUC": 0.9562700288627484,
-      "CV_F1": 0.805598973772051,
-      "Test_ROC_AUC": 0.9565902709239125,
-      "Test_F1": 0.8019382192610539
+      "CV_ROC_AUC": 0.9572979589709792,
+      "CV_F1": 0.8059147984223278,
+      "Test_ROC_AUC": 0.9574966907875629,
+      "Test_F1": 0.8081732235437633
     },
     "clustering": {
       "best_benchmark_on_sample": "Hierarchical (average, k=3)",
       "deployable_out_of_sample_model": "K-Means++ (k=3)",
       "criterion": "Highest Silhouette + Out-of-Sample Centroid Assignment Support",
-      "Silhouette": 0.39363858548051534
+      "Silhouette": 0.4225844141676158
     }
   },
   "model_paths": {

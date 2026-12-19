@@ -59,6 +59,7 @@ def evaluate_regression_cv(
     target_prices: np.ndarray,
     stratify_labels: np.ndarray,
     cv_folds: int = 3,
+    n_jobs: int = -1,
 ) -> dict[str, float]:
     """Run stratified cross-validation for a regression pipeline."""
     cv_splitter = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=RANDOM_STATE)
@@ -69,7 +70,7 @@ def evaluate_regression_cv(
         target_prices,
         cv=cv_splitter.split(features_df, stratify_labels),
         scoring={"mae": "neg_mean_absolute_error", "rmse": "neg_root_mean_squared_error", "r2": "r2"},
-        n_jobs=-1,
+        n_jobs=n_jobs,
     )
     return {
         "CV_MAE": round(float(-np.mean(cv_results["test_mae"])), 2),
@@ -85,6 +86,7 @@ def evaluate_classification_cv(
     target_labels: np.ndarray,
     stratify_labels: np.ndarray,
     cv_folds: int = 3,
+    n_jobs: int = -1,
 ) -> dict[str, float]:
     """Run stratified cross-validation for a classification pipeline."""
     cv_splitter = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=RANDOM_STATE)
@@ -95,7 +97,7 @@ def evaluate_classification_cv(
         target_labels,
         cv=cv_splitter.split(features_df, stratify_labels),
         scoring={"acc": "accuracy", "f1": "f1", "roc_auc": "roc_auc"},
-        n_jobs=-1,
+        n_jobs=n_jobs,
     )
     return {
         "CV_Accuracy": round(float(np.mean(cv_results["test_acc"])), 4),
@@ -171,7 +173,7 @@ def run_controlled_experiments(
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     stratify_labels = train_is_premium
-    training_outlier_bounds = compute_iqr_outlier_bounds(train_features, iqr_multiplier=3.0)
+    training_outlier_bounds = compute_iqr_outlier_bounds(train_features, iqr_multiplier=1.5)
     experiment_rows: list[dict[str, Any]] = []
 
     # ------------------------------------------------------------------
@@ -197,15 +199,16 @@ def run_controlled_experiments(
             ("prep", build_supervised_preprocessor(imputation_strategy=imputation_name, outlier_bounds=training_outlier_bounds, scaling="standard", task="classification")),
             ("model", LogisticRegression(max_iter=800, class_weight="balanced", random_state=RANDOM_STATE)),
         ])
-        reg_scores = evaluate_regression_cv(reg_pipeline, e01_features, e01_prices, e01_labels)
-        cls_scores = evaluate_classification_cv(cls_pipeline, e01_features, e01_labels, e01_labels)
+        cv_jobs = 1 if imputation_name == "knn" else -1
+        reg_scores = evaluate_regression_cv(reg_pipeline, e01_features, e01_prices, e01_labels, n_jobs=cv_jobs)
+        cls_scores = evaluate_classification_cv(cls_pipeline, e01_features, e01_labels, e01_labels, n_jobs=cv_jobs)
         experiment_rows.append({"Experiment": "E01_Missing_Values", "Variant": imputation_name, **reg_scores, **cls_scores})
 
     # ------------------------------------------------------------------
-    # E02: Outliers (Retain raw outliers vs 3x IQR capping)
+    # E02: Outliers (Retain raw outliers vs 1.5x IQR capping)
     # ------------------------------------------------------------------
     for use_capping in [False, True]:
-        variant_name = "IQR_Capping_3x" if use_capping else "Retain_All_Raw_Obs"
+        variant_name = "IQR_Capping_1_5x" if use_capping else "Retain_All_Raw_Obs"
         e02_scores = evaluate_e02_outlier_cv(train_features, train_prices, train_is_premium, use_iqr_capping=use_capping)
         experiment_rows.append({"Experiment": "E02_Outliers", "Variant": variant_name, **e02_scores})
 

@@ -14,18 +14,18 @@
     "class_weight": "balanced"
   },
   "AdaBoostRegressor_best": {
-    "n_estimators": 40.0,
+    "n_estimators": 60.0,
     "learning_rate": 0.2,
-    "CV_RMSE": 390757.39,
-    "CV_ROC_AUC": 0.9382
+    "CV_RMSE": 389435.89,
+    "CV_ROC_AUC": 0.9416
   },
   "AdaBoostClassifier_best": {
     "n_estimators": 60.0,
     "learning_rate": 0.5,
-    "CV_RMSE": 435915.74,
-    "CV_ROC_AUC": 0.9443
+    "CV_RMSE": 436308.34,
+    "CV_ROC_AUC": 0.9446
   },
   "KMeans_selected_k": 3,
-  "KMeans_full_train_time_s": 0.227,
-  "KMeans_model_size_KB": 11.48
+  "KMeans_full_train_time_s": 0.274,
+  "KMeans_model_size_KB": 11.52
 }

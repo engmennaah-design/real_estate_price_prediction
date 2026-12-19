@@ -69,7 +69,7 @@
     {
       "id": "Q12",
       "question": "What changed before vs. after preprocessing on outliers and missing values?",
-      "answer": "Sanitizing impossible values eliminated 1196/2106 year errors and 0 m\u00b2 building areas without discarding valid luxury properties; 3x IQR capping tamed Landsize max from 433,014 m\u00b2 down to realistic bounds while missingness indicators preserved the signal of whether BuildingArea/YearBuilt were disclosed."
+      "answer": "Sanitizing impossible values eliminated 1196/2106 year errors and 0 m\u00b2 building areas without discarding valid luxury properties; 1.5x IQR capping tamed Landsize max from 433,014 m\u00b2 down to realistic bounds while missingness indicators preserved the signal of whether BuildingArea/YearBuilt were disclosed."
     }
   ],
   "insights": [

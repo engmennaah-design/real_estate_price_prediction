@@ -788,7 +788,7 @@ def render_eda_tab(saved_results: dict, show_ar: bool) -> None:
 
         c1, c2 = st.columns(2)
         c1.image(str(FIGURES_DIR / "eda_03_hist_price_dist.png"), caption="Before vs After Log Transform")
-        c2.image(str(FIGURES_DIR / "eda_06_box_price_rooms.png"), caption="Before vs After 3x IQR Capping")
+        c2.image(str(FIGURES_DIR / "eda_06_box_price_rooms.png"), caption="Before vs After 1.5x IQR Capping")
 
     with sub2:
         for insight_text in saved_results["eda_summary"]["insights"]:

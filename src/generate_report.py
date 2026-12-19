@@ -224,7 +224,7 @@ def generate_pdf_report() -> Path:
         f"({int(cleaning_log['labeled_rows']*0.8):,} train / {cleaning_log['labeled_rows'] - int(cleaning_log['labeled_rows']*0.8):,} held-out test rows). "
         "Domain engineering adds PropertyAge, RoomsPerBath, BuildingToLandRatio, Haversine GeoDistCBD (km), IsUnitOrTownhouse, "
         "and missingness indicators (HasBuildingAreaInfo, HasYearBuiltInfo). Rare suburbs/agencies (<40 training listings) are grouped via OneHotEncoder min_frequency, "
-        "and numeric outliers are winsorized via training-fit 3x IQR bounds rather than deleting valid luxury estates.",
+        "and numeric outliers are winsorized via training-fit 1.5x IQR bounds rather than deleting valid luxury estates.",
     )
     add_figure_with_caption(pdf, FIGURES_DIR / "eda_03_hist_price_dist.png", "Figure 1: Raw skewed Price vs. variance-stabilized log1p(Price) distribution.")
 
@@ -240,7 +240,7 @@ def generate_pdf_report() -> Path:
 
     add_figure_with_caption(pdf, FIGURES_DIR / "eda_01_line_price_trend.png", "Figure 2 (Line): Monthly Median Price Trend by Property Type (2016-2018).")
     add_figure_with_caption(pdf, FIGURES_DIR / "eda_04_bar_region_price.png", "Figure 3 (Bar): Feature Missingness Audit & Median Price by Region.")
-    add_figure_with_caption(pdf, FIGURES_DIR / "eda_06_box_price_rooms.png", "Figure 4 (Box): Price by Rooms/Type & Landsize Before/After 3x IQR Capping.")
+    add_figure_with_caption(pdf, FIGURES_DIR / "eda_06_box_price_rooms.png", "Figure 4 (Box): Price by Rooms/Type & Landsize Before/After 1.5x IQR Capping.")
     add_figure_with_caption(pdf, FIGURES_DIR / "eda_08_bubble_suburb_market.png", "Figure 5 (Bubble): Suburb Distance vs. Median Price (Size = Listing Count).")
 
     # SECTION 4
@@ -319,7 +319,7 @@ def generate_pdf_report() -> Path:
     add_paragraph(
         pdf,
         "Key Experimental Findings: (E01) Missingness indicators improve accuracy over plain median imputation and run ~26x faster than KNN. "
-        "(E02) 3x IQR capping boosts Linear Regression R^2 cleanly without dropping valid luxury properties. "
+        "(E02) 1.5x IQR capping protects Linear Regression from extreme Landsize outliers without dropping valid luxury properties. "
         "(E03) Scaling is vital for Logistic Regression convergence (unscaled hits iteration limits). "
         "(E04) Engineered features (GeoDistCBD, PropertyAge, BuildingToLandRatio) outperform raw-only inputs. "
         "(E05) PCA compresses dimensionality cleanly at slight accuracy cost. (E06-E07) GridSearchCV tuning & AdaBoost Classifier improve over default trees. "

@@ -1,4 +1,4 @@
 Cluster,Count,Share_Pct,Mean_Rooms,Mean_Distance_km,Median_Landsize,Median_BuildingArea,Dominant_Type,Dominant_Region,PostHoc_Median_Price,PostHoc_Premium_Rate
-0,6393,29.3,3.75,16.43,632.0,186.0,h,Southern Metropolitan,1014000.0,0.38
+0,14523,66.6,2.72,9.45,381.0,114.0,h,Northern Metropolitan,840000.0,0.23
 1,786,3.6,1.89,6.28,0.0,71.0,u,Southern Metropolitan,535000.0,0.04
-2,14618,67.1,2.72,9.31,385.0,115.0,h,Northern Metropolitan,845000.0,0.24
+2,6488,29.8,3.75,16.02,630.0,186.0,h,Southern Metropolitan,1036000.0,0.39

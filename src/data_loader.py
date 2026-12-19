@@ -278,3 +278,39 @@ def prepare_inference_features(
     valid_row_mask = validation_report["is_valid"].values
     valid_features_df = aligned_df.loc[valid_row_mask].copy()
     return valid_features_df, validation_report, schema_warnings
+
+
+DEFAULT_OUTLIER_COLUMNS = [
+    "Landsize",
+    "BuildingArea",
+    "Distance",
+    "Propertycount",
+    "Bedroom2",
+    "Bathroom",
+    "Car",
+]
+
+
+def compute_iqr_outlier_bounds(
+    training_df: pd.DataFrame,
+    columns: list[str] | None = None,
+    iqr_multiplier: float = 1.5,
+) -> dict[str, tuple[float, float]]:
+    """Compute lower and upper IQR outlier bounds strictly from training data."""
+    target_columns = columns if columns is not None else DEFAULT_OUTLIER_COLUMNS
+    learned_bounds: dict[str, tuple[float, float]] = {}
+
+    for column_name in target_columns:
+        if column_name in training_df.columns:
+            numeric_series = pd.to_numeric(training_df[column_name], errors="coerce").dropna()
+            if len(numeric_series) > 0:
+                q1 = float(numeric_series.quantile(0.25))
+                q3 = float(numeric_series.quantile(0.75))
+                iqr_width = max(q3 - q1, 1e-6)
+                lower_bound = q1 - iqr_multiplier * iqr_width
+                if column_name not in ("Lattitude", "Longtitude"):
+                    lower_bound = max(0.0, lower_bound)
+                upper_bound = q3 + iqr_multiplier * iqr_width
+                learned_bounds[column_name] = (lower_bound, upper_bound)
+
+    return learned_bounds

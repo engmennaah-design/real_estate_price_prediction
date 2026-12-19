@@ -2,125 +2,125 @@
   "global_reg_top": [
     {
       "Feature": "Regionname_Southern Metropolitan",
-      "Mean_Abs_SHAP_AUD": 226257.09
+      "Mean_Abs_SHAP_AUD": 226959.34
     },
     {
       "Feature": "Rooms",
-      "Mean_Abs_SHAP_AUD": 183492.76
+      "Mean_Abs_SHAP_AUD": 182813.58
     },
     {
       "Feature": "Distance",
-      "Mean_Abs_SHAP_AUD": 178066.09
+      "Mean_Abs_SHAP_AUD": 178347.57
     },
     {
       "Feature": "Type_u",
-      "Mean_Abs_SHAP_AUD": 97724.2
+      "Mean_Abs_SHAP_AUD": 98004.59
     },
     {
       "Feature": "Landsize",
-      "Mean_Abs_SHAP_AUD": 58319.64
+      "Mean_Abs_SHAP_AUD": 58056.39
     },
     {
       "Feature": "Regionname_Eastern Metropolitan",
-      "Mean_Abs_SHAP_AUD": 44523.94
+      "Mean_Abs_SHAP_AUD": 44688.71
     },
     {
       "Feature": "BuildingArea",
-      "Mean_Abs_SHAP_AUD": 27453.55
+      "Mean_Abs_SHAP_AUD": 28183.26
     },
     {
       "Feature": "Postcode",
-      "Mean_Abs_SHAP_AUD": 25440.84
+      "Mean_Abs_SHAP_AUD": 25240.77
     },
     {
       "Feature": "IsUnitOrTownhouse",
-      "Mean_Abs_SHAP_AUD": 19117.87
+      "Mean_Abs_SHAP_AUD": 23235.45
     },
     {
       "Feature": "Lattitude",
-      "Mean_Abs_SHAP_AUD": 16938.1
-    },
-    {
-      "Feature": "GeoDistCBD",
-      "Mean_Abs_SHAP_AUD": 16440.08
+      "Mean_Abs_SHAP_AUD": 16931.76
     },
     {
       "Feature": "Longtitude",
-      "Mean_Abs_SHAP_AUD": 15144.18
+      "Mean_Abs_SHAP_AUD": 16527.41
     },
     {
-      "Feature": "Type_h",
-      "Mean_Abs_SHAP_AUD": 13340.84
+      "Feature": "GeoDistCBD",
+      "Mean_Abs_SHAP_AUD": 16464.9
     },
     {
       "Feature": "Propertycount",
-      "Mean_Abs_SHAP_AUD": 12595.55
+      "Mean_Abs_SHAP_AUD": 12629.43
     },
     {
-      "Feature": "RoomsPerBath",
-      "Mean_Abs_SHAP_AUD": 7635.08
+      "Feature": "Type_h",
+      "Mean_Abs_SHAP_AUD": 9351.45
+    },
+    {
+      "Feature": "Bathroom",
+      "Mean_Abs_SHAP_AUD": 7002.28
     }
   ],
   "global_cls_top": [
     {
       "Feature": "Distance",
-      "Mean_Abs_SHAP_LogOdds": 1.2587
+      "Mean_Abs_SHAP_LogOdds": 1.3604
     },
     {
       "Feature": "IsUnitOrTownhouse",
-      "Mean_Abs_SHAP_LogOdds": 0.9573
-    },
-    {
-      "Feature": "Regionname_Western Metropolitan",
-      "Mean_Abs_SHAP_LogOdds": 0.7614
+      "Mean_Abs_SHAP_LogOdds": 0.9482
     },
     {
       "Feature": "Bathroom",
-      "Mean_Abs_SHAP_LogOdds": 0.6696
+      "Mean_Abs_SHAP_LogOdds": 0.7669
+    },
+    {
+      "Feature": "Regionname_Western Metropolitan",
+      "Mean_Abs_SHAP_LogOdds": 0.7292
     },
     {
       "Feature": "Rooms",
-      "Mean_Abs_SHAP_LogOdds": 0.6038
-    },
-    {
-      "Feature": "Regionname_Northern Metropolitan",
-      "Mean_Abs_SHAP_LogOdds": 0.4247
+      "Mean_Abs_SHAP_LogOdds": 0.5319
     },
     {
       "Feature": "RoomsPerBath",
-      "Mean_Abs_SHAP_LogOdds": 0.4205
+      "Mean_Abs_SHAP_LogOdds": 0.4956
     },
     {
       "Feature": "Type_u",
-      "Mean_Abs_SHAP_LogOdds": 0.4121
+      "Mean_Abs_SHAP_LogOdds": 0.4158
     },
     {
-      "Feature": "Missing:Bathroom",
-      "Mean_Abs_SHAP_LogOdds": 0.3662
-    },
-    {
-      "Feature": "GeoDistCBD",
-      "Mean_Abs_SHAP_LogOdds": 0.3091
-    },
-    {
-      "Feature": "CouncilArea_Bayside City Council",
-      "Mean_Abs_SHAP_LogOdds": 0.3017
-    },
-    {
-      "Feature": "BuildingArea",
-      "Mean_Abs_SHAP_LogOdds": 0.2872
-    },
-    {
-      "Feature": "Missing:Car",
-      "Mean_Abs_SHAP_LogOdds": 0.283
+      "Feature": "Regionname_Northern Metropolitan",
+      "Mean_Abs_SHAP_LogOdds": 0.3805
     },
     {
       "Feature": "Landsize",
-      "Mean_Abs_SHAP_LogOdds": 0.262
+      "Mean_Abs_SHAP_LogOdds": 0.3706
+    },
+    {
+      "Feature": "Missing:Bathroom",
+      "Mean_Abs_SHAP_LogOdds": 0.3674
+    },
+    {
+      "Feature": "GeoDistCBD",
+      "Mean_Abs_SHAP_LogOdds": 0.343
+    },
+    {
+      "Feature": "CouncilArea_Bayside City Council",
+      "Mean_Abs_SHAP_LogOdds": 0.3341
+    },
+    {
+      "Feature": "BuildingArea",
+      "Mean_Abs_SHAP_LogOdds": 0.3303
+    },
+    {
+      "Feature": "Missing:Car",
+      "Mean_Abs_SHAP_LogOdds": 0.28
     },
     {
       "Feature": "CouncilArea_Boroondara City Council",
-      "Mean_Abs_SHAP_LogOdds": 0.2474
+      "Mean_Abs_SHAP_LogOdds": 0.2528
     }
   ],
   "local_sample_base_aud": 1053091.96,

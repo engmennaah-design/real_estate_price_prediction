@@ -229,7 +229,7 @@ def run_eda(
     box_figure.update_layout(template="plotly_white")
     save_plotly_figure(box_figure, "eda_06_box_price_rooms", figures_dir)
 
-    outlier_bounds = compute_iqr_outlier_bounds(clean_df, columns=["Landsize", "BuildingArea"], iqr_multiplier=3.0)
+    outlier_bounds = compute_iqr_outlier_bounds(clean_df, columns=["Landsize", "BuildingArea"], iqr_multiplier=1.5)
     capped_df = cap_outliers_using_bounds(clean_df, outlier_bounds=outlier_bounds)
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
@@ -238,7 +238,7 @@ def run_eda(
     axes[0].set_ylabel("Price (AUD)")
     landsize_before = clean_df["Landsize"].dropna()
     landsize_after = capped_df["Landsize"].dropna()
-    axes[1].boxplot([landsize_before[landsize_before < 10000], landsize_after], labels=["Before IQR Cap (<10k)", "After 3x IQR Cap"])
+    axes[1].boxplot([landsize_before[landsize_before < 10000], landsize_after], labels=["Before IQR Cap (<10k)", "After 1.5x IQR Cap"])
     axes[1].set_title("Landsize Before vs. After IQR Winsorization")
     axes[1].set_ylabel("Landsize (m²)")
     fig.tight_layout()
@@ -477,7 +477,7 @@ def run_eda(
             "question": "What changed before vs. after preprocessing on outliers and missing values?",
             "answer": (
                 "Sanitizing impossible values eliminated 1196/2106 year errors and 0 m² building areas without discarding "
-                "valid luxury properties; 3x IQR capping tamed Landsize max from 433,014 m² down to realistic bounds while "
+                "valid luxury properties; 1.5x IQR capping tamed Landsize max from 433,014 m² down to realistic bounds while "
                 "missingness indicators preserved the signal of whether BuildingArea/YearBuilt were disclosed."
             ),
         },
